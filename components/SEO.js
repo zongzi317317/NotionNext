@@ -97,7 +97,6 @@ const SEO = props => {
   const category = Array.isArray(meta?.category)
     ? meta?.category?.[0]
     : meta?.category || KEYWORDS // section 主要是像是 category 這樣的分類，Facebook 用這個來抓連結的分類
-  const favicon = siteConfig('BLOG_FAVICON')
   const BACKGROUND_DARK = siteConfig('BACKGROUND_DARK', '', NOTION_CONFIG)
 
   const SEO_BAIDU_SITE_VERIFICATION = siteConfig(
@@ -182,7 +181,15 @@ const SEO = props => {
   }
   return (
     <Head>
-      <link rel='icon' href={favicon} />
+      {/* Favicon: Google Search wants a square icon at a multiple of 48px */}
+      <link rel='icon' href={BLOG_FAVICON || '/favicon.ico'} sizes='any' />
+      <link rel='icon' type='image/png' sizes='48x48' href='/favicon-48x48.png' />
+      <link rel='icon' type='image/png' sizes='96x96' href='/favicon-96x96.png' />
+      <link rel='icon' type='image/png' sizes='192x192' href='/favicon-192x192.png' />
+      <link rel='icon' type='image/svg+xml' href='/favicon.svg' />
+      {!pwaEnabled && (
+        <link rel='apple-touch-icon' sizes='180x180' href='/apple-touch-icon.png' />
+      )}
       <title>{title}</title>
       <meta
         name='theme-color'
@@ -278,8 +285,6 @@ const SEO = props => {
       <meta name='twitter:description' content={description} />
       <meta name='twitter:image' content={image} />
       <meta name='twitter:image:alt' content={title} />
-
-      <link rel='icon' href={BLOG_FAVICON} />
 
       {COMMENT_WEBMENTION_ENABLE && (
         <>
