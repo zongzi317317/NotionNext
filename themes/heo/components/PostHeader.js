@@ -28,35 +28,25 @@ export default function PostHeader({ post, siteInfo, isDarkMode, lock }) {
           ? 'var(--heo-color-accent)'
           : 'var(--heo-color-primary)'
       }}>
-      <style jsx>{`
-        .coverdiv:after {
-          position: absolute;
-          content: '';
-          width: 100%;
-          height: 100%;
-          top: 0;
-          left: 0;
-          box-shadow: 110px -130px 500px 100px
-            var(--heo-post-bg-accent) inset;
-        }
-      `}</style>
-
-      <div
-        className='absolute top-0 w-full h-full py-10 flex justify-center items-center'
-        style={{ backgroundColor: 'var(--heo-post-bg-accent)' }}>
-        {/* 文章背景图 */}
-        <div
-          id='post-cover-wrapper'
-          style={{
-            filter: 'blur(15px)'
-          }}
-          className='coverdiv lg:opacity-50 lg:translate-x-96 lg:rotate-12'>
+      <div className='absolute top-0 w-full h-full py-10 flex justify-center items-center bg-[#0b1020]'>
+        {/* 文章头图：清晰显示 Notion 封面，再叠一层深色渐层让白色标题清楚可读。
+            原版 heo 把封面模糊 15px、半透明并用主题色大面积覆盖，看起来像没有头图。 */}
+        {headerImage && (
           <LazyImage
             id='post-cover'
-            className='w-full h-full object-cover max-h-[50rem] min-w-[50vw] min-h-[20rem]'
+            priority
+            className='absolute inset-0 w-full h-full object-cover'
             src={headerImage}
           />
-        </div>
+        )}
+        <div
+          aria-hidden='true'
+          className='absolute inset-0'
+          style={{
+            background:
+              'linear-gradient(90deg, rgba(11,16,32,0.92) 0%, rgba(11,16,32,0.75) 45%, rgba(11,16,32,0.35) 100%), linear-gradient(0deg, rgba(11,16,32,0.85) 0%, rgba(11,16,32,0) 45%)'
+          }}
+        />
 
         {/* 文章文字描述 */}
         <div
